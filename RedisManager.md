@@ -1,4 +1,4 @@
-A small window to see and manage the Redis services on a PC: list them, start and stop them, and add or remove one without typing commands. It comes only in the `with-Service` zip.
+A small window to see and manage the Redis services on a PC: list them, start and stop them, add or remove one, and change their main settings without typing commands or editing files. It comes only in the `with-Service` zip.
 
 ![RedisManager main window with four Redis services and the Details tab](https://raw.githubusercontent.com/wiki/pveiga2/redis-windows/images/redis-manager-main.png)
 
@@ -12,6 +12,7 @@ A small window to see and manage the Redis services on a PC: list them, start an
 | Start, stop or restart a service | Select it, then **Start**, **Stop** or **Restart** (or right-click it) |
 | Change when Windows starts it | **Start type** > Automatic, Automatic (delayed), Manual or Disabled |
 | Add a new Redis service | **Add...** (Ctrl+N), fill in the form, **Install** |
+| Change memory, password, port, saving data | **Settings...** (Ctrl+E), change, **Save...** |
 | Remove a service | **Remove...** (Del). Its files are kept |
 | Open its config, data, logs or redis-cli | **Open** > pick what you need |
 | Find out why it stopped | The **Details** and **Recent events** tabs below the list |
@@ -51,6 +52,7 @@ Services run by WinSW or by `redis-server.exe` directly are listed and can be st
 | **Start type** | When Windows starts the service | |
 | **Add...** | Adds a new service (see below) | Ctrl+N |
 | **Remove...** | Asks first, stops the service, then removes it from Windows. Config, data and log files are never deleted | Del |
+| **Settings...** | Changes the most used Redis settings of the service (see below) | Ctrl+E |
 | **Open** | Opens a file, folder or tool of the selected service (see below) | |
 | **Refresh** | Reads the services again | F5 |
 | **About** | Version and build details, the same as `RedisService.exe --version` | |
@@ -98,6 +100,55 @@ flowchart LR
 ```
 
 Because Add runs `RedisService.exe install`, a service added here is the same as one installed from the command line: see [RedisService](RedisService) and [Service Settings](Service-Settings).
+
+## Change a service's settings
+
+**Settings...** (or right-click > Settings..., or Ctrl+E) opens the most used Redis settings of the selected service in a window with tabs. You don't need to edit `redis.conf` by hand for these.
+
+![The Redis settings window for Redis-Cache, Memory tab, with the limit raised to 4 GB](https://raw.githubusercontent.com/wiki/pveiga2/redis-windows/images/redis-manager-settings-memory.png)
+
+1. Select the service and click **Settings...**.
+2. Change what you need. Each setting has a short explanation under it, and the coloured bar at the bottom says straight away if something is wrong (red) or worth a second look (yellow).
+3. Click **Save...**. A review lists every change, with the old and the new value.
+4. Choose **Save and restart Redis now** (recommended) and click **Save**. Redis Manager stops Redis, saves the file, starts Redis again and checks that it answers.
+
+![The review before saving: memory limit 2 GB to 4 GB, saving data from snapshots to snapshots and change log](https://raw.githubusercontent.com/wiki/pveiga2/redis-windows/images/redis-manager-settings-review.png)
+
+### What you can change
+
+| Tab | Settings | Good to know |
+|-----|----------|--------------|
+| Connections | Who can connect: **This PC only** (recommended) or also **other computers** on chosen network addresses. Port. Closing idle connections | Network access needs a password. Windows Firewall must allow the port; Redis Manager doesn't change the firewall |
+| Password | Password on or off, typed twice. **Generate a strong password** makes one for you; **Copy** puts it on the clipboard | At least 16 characters. Change `REDIS_PASSWORD` in the website's `.env` file at the same time, or the website loses its cache and sessions |
+| Memory | The most memory Redis may use, and what Redis does when it is full | Shows how much memory the PC has and what the other Redis services may use. "Remove the keys used least recently" suits a cache |
+| Saving data | **Don't save** (a pure cache), **Snapshots** (Redis's default) or **Snapshots and a change log** (safest) | Don't save: Redis is empty after every restart, and users stored in sessions are logged out |
+| Clients and logs | How many connections at the same time, and how much goes into the log | At most 2,000 connections on Windows |
+
+![The Connections tab: This PC only is chosen; the network addresses of the PC can be ticked](https://raw.githubusercontent.com/wiki/pveiga2/redis-windows/images/redis-manager-settings-connections.png)
+
+Everything else in `redis.conf` stays exactly as it is, comments included. For other settings, use **Open in Notepad** at the top of the window. If a setting is written in a way the window doesn't offer, it shows as "kept as it is" and is left alone.
+
+### Safety nets
+
+| What could go wrong | What Redis Manager does |
+|---------------------|-------------------------|
+| A typo or a value that doesn't work on Windows | Checked as you type; **Save...** stays off until it is fixed |
+| You want the old settings back | Every save first keeps a copy, `redis.conf.<date>_<time>.bak`, next to the file (the newest 20). **Restore a backup...** puts one back |
+| Redis doesn't start with the new settings | The previous file is put back automatically and Redis is started again. A message says what went wrong, with the last lines of the Redis log |
+| Someone changed `redis.conf` in Notepad while the window was open | Nothing is saved; close the window and open it again |
+| Password, address or port change while Redis runs | Redis is always stopped *before* the file changes, so it can be stopped cleanly. These changes can't be saved for "later" |
+
+```mermaid
+flowchart LR
+    A["Save..."] --> B["Review the changes"]
+    B --> C["Stop Redis<br/>(it saves its data)"]
+    C --> D["Backup of redis.conf,<br/>then write the new one"]
+    D --> E["Start Redis and<br/>check it answers"]
+    E -->|answers| F["Done"]
+    E -->|doesn't answer| G["Put the backup back<br/>and start Redis again"]
+```
+
+**Port and data folder.** A service added with **Add...** has its port on the service's own command line; Settings changes it there. The data folder can't be changed here: remove the service and add it again with the new folder.
 
 ## Open menu
 
