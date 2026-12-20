@@ -122,9 +122,11 @@ Because Add runs `RedisService.exe install`, a service added here is the same as
 | Password | Password on or off, typed twice. **Generate a strong password** makes one for you; **Copy** puts it on the clipboard | At least 16 characters. Change `REDIS_PASSWORD` in the website's `.env` file at the same time, or the website loses its cache and sessions |
 | Memory | The most memory Redis may use, and what Redis does when it is full | Shows how much memory the PC has and what the other Redis services may use. "Remove the keys used least recently" suits a cache |
 | Saving data | **Don't save** (a pure cache), **Snapshots** (Redis's default) or **Snapshots and a change log** (safest) | Don't save: Redis is empty after every restart, and users stored in sessions are logged out |
-| Clients and logs | How many connections at the same time, and how much goes into the log | At most 2,000 connections on Windows |
+| General | Number of databases, how many connections at the same time, and how much goes into the log | Shows which databases hold data now and won't go below them: Redis would refuse to start. At most 2,000 connections on Windows |
 
 ![The Connections tab: This PC only is chosen; the network addresses of the PC can be ticked](https://raw.githubusercontent.com/wiki/pveiga2/redis-windows/images/redis-manager-settings-connections.png)
+
+![The General tab: 16 databases, databases 0 and 1 hold data; at most 2000 clients; normal log detail](https://raw.githubusercontent.com/wiki/pveiga2/redis-windows/images/redis-manager-settings-general.png)
 
 Everything else in `redis.conf` stays exactly as it is, comments included. For other settings, use **Open in Notepad** at the top of the window. If a setting is written in a way the window doesn't offer, it shows as "kept as it is" and is left alone.
 
