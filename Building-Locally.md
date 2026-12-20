@@ -42,7 +42,7 @@ Builds of the same commit are meant to have identical code on any machine: the b
 
 ```mermaid
 flowchart TD
-    A["Change in a<br/>pull request"] --> B["Build and test locally<br/>build-local.ps1 -Test<br/>or rebuild.bat"]
+    A["Change in a<br/>pull request"] --> B["Build and test locally<br/>build-local.ps1<br/>-Test, or rebuild.bat"]
     B --> C["Merge into main"]
     C --> D["Run Manual Build Redis<br/>with Publish ticked"]
     D --> E["GitHub builds and tests<br/>again, same toolchain.lock"]

@@ -50,7 +50,7 @@ flowchart TD
     E -->|yes| F["Redis has saved as redis.conf says<br/>Event 1001, service stopped"]
     E -->|no| G["redis-server.exe is killed<br/>Event 1004, unsaved writes lost"]
     C -->|"redis-server.exe exits by itself"| H["Service stops with an error<br/>Event 1002"]
-    H --> I["Windows waits 5 s, 10 s, then 30 s<br/>(--restart-delays)"]
+    H --> I["Windows waits 5 s, 10 s,<br/>then 30 s, set by<br/>--restart-delays"]
     I --> A
 ```
 
