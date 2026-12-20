@@ -1,6 +1,8 @@
 A small window to see and manage the Redis services on a PC: list them, start and stop them, and add or remove one without typing commands. It comes only in the `with-Service` zip.
 
-> 📷 *Screenshot to come: the main window* (`images/redis-manager-main.png`)
+![RedisManager main window with four Redis services and the Details tab](https://raw.githubusercontent.com/wiki/pveiga2/redis-windows/images/redis-manager-main.png)
+
+*Screenshots on this page come from a demo with made-up services on a server called APP-SERVER01.*
 
 ## At a glance
 
@@ -57,7 +59,7 @@ Actions run in the background with time limits, so the window never freezes, and
 
 ## Add a service
 
-> 📷 *Screenshot to come: the Add dialog* (`images/redis-manager-add.png`)
+![The Add a Redis service dialog, filled in for Redis-Queue on port 6382](https://raw.githubusercontent.com/wiki/pveiga2/redis-windows/images/redis-manager-add.png)
 
 1. Click **Add...**.
 2. Fill in the form. Every field is checked as you type, and the dialog says what is wrong before you can install.
@@ -112,12 +114,10 @@ Because Add runs `RedisService.exe install`, a service added here is the same as
 
 Below the list, two tabs show more about the selected service.
 
-> 📷 *Screenshot to come: the Details tab* (`images/redis-manager-details.png`)
-
-- **Details:** status, whether Redis answers, start type, account, wrapper, port, config file, data and log folders, program folder and the full command line. If something looks wrong, a note in orange says what.
+- **Details** (in the first screenshot): status, whether Redis answers, start type, account, wrapper, port, config file, data and log folders, program folder and the full command line. If something looks wrong, a note in orange says what.
 - **Recent events:** the latest Event Log entries of the service, from the source "Redis" (written by `RedisService.exe`) and from the Service Control Manager. The [Event Log IDs](Service-Settings#event-log) say what each one means.
 
-> 📷 *Screenshot to come: the Recent events tab* (`images/redis-manager-events.png`)
+![The Recent events tab of Redis-Cache, with a crash, the restart and a clean stop](https://raw.githubusercontent.com/wiki/pveiga2/redis-windows/images/redis-manager-events.png)
 
 ## Why .NET Framework and not .NET 10
 
