@@ -23,7 +23,7 @@ The Redis programs are marked DEP-compatible (64-bit Windows enforces DEP for th
 
 ## Icon
 
-Every exe carries the project icon, `assets/redis-windows.ico` (drawn from `assets/redis-windows.svg`), a yellow R on a dark tile. It is this fork's own mark, not the Redis logo.
+Every exe carries the project icon, `assets/redis-windows.ico` (drawn from `assets/redis-windows.svg`), a yellow R on a dark tile. It is this project's own mark, not the Redis logo.
 
 ## Build information
 
