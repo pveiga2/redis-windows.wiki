@@ -13,6 +13,7 @@ Each release has two zips. `Redis-<version>-Windows-x64-msys2.zip` holds the Red
 | `start.bat` | Double-click to run `redis-server.exe redis.conf` from the zip's folder |
 | `redis.conf` | Default server configuration (loopback only, port 6379, at most 2000 clients). See the [configuration guide](https://github.com/pveiga2/redis-windows/tree/main/docs/config) |
 | `sentinel.conf` | Example Sentinel configuration |
+| `LICENSE` | The Apache License 2.0 of this repository, with its disclaimer of warranty and limitation of liability (in releases after 8.12.2) |
 | `msys-*.dll` | Runtime libraries the Redis programs need; keep them next to the exes (see [Requirements and Security](Requirements-and-Security#requirements)) |
 
 The examples below are for Command Prompt, run from the folder the zip was extracted to. In PowerShell, put `.\` in front of the program name (`.\redis-cli.exe PING`). The Redis programs take absolute paths in the `/cygdrive/<drive>/...` form (see [Paths and Data](Paths-and-Data#redis-serverexe-and-cygdrive-paths)); relative paths work as they are.
@@ -32,7 +33,7 @@ rem Show the version and build details
 redis-server.exe --version
 ```
 
-For production use [`RedisService.exe`](RedisService) instead, so Redis runs as a service and restarts after a crash.
+To run Redis as a Windows service that restarts it after a crash, use [`RedisService.exe`](RedisService) instead.
 
 ### redis-cli.exe
 
