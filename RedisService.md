@@ -14,7 +14,7 @@ net stop Redis
 net start Redis
 RedisService.exe uninstall
 
-rem Redis version, build commit and toolchain hash
+rem Version, the Redis version it shipped with, build commit and toolchain hash
 RedisService.exe --version
 ```
 
@@ -87,7 +87,7 @@ Options:
                            LocalSystem for the old, fully privileged behaviour)
   --password <PASSWORD>    Password for --account, only for a regular user
   -h, --help               Show help
-  -v, --version            Show the Redis version, build commit and toolchain hash
+  -v, --version            Show the version, the Redis version and build details
 ```
 
 Log files, start types, restart delays and accounts are explained in [Service Settings](Service-Settings). Moving from WinSW: [Migrating from WinSW](Migrating-from-WinSW).

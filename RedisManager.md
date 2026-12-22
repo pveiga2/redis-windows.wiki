@@ -55,7 +55,7 @@ Services run by WinSW or by `redis-server.exe` directly are listed and can be st
 | **Settings...** | Changes the most used Redis settings of the service (see below) | Ctrl+E |
 | **Open** | Opens a file, folder or tool of the selected service (see below) | |
 | **Refresh** | Reads the services again | F5 |
-| **About** | Version and build details, the same as `RedisService.exe --version` | |
+| **About** | The version of Redis Manager, the Redis version it shipped with, and build details | |
 
 Actions run in the background with time limits, so the window never freezes, and only one runs at a time per service. Stop waits for Redis to save and exit (the service's shutdown timeout plus 30 seconds); Redis is never killed.
 
@@ -165,9 +165,9 @@ flowchart LR
 
 ## Details and Recent events
 
-Below the list, two tabs show more about the selected service.
+Below the list, two tabs show more about the selected service. The version at the top right of the window is that of Redis Manager itself; the version of Redis that a service runs is under Details.
 
-- **Details** (in the first screenshot): status, whether Redis answers, start type, account, wrapper, port, config file, data and log folders, program folder and the full command line. If something looks wrong, a note in orange says what.
+- **Details** (in the first screenshot): status, whether Redis answers, start type, account, wrapper, Redis version, port, config file, data and log folders, program folder and the full command line. If something looks wrong, a note in orange says what.
 - **Recent events:** the latest Event Log entries of the service, from the source "Redis" (written by `RedisService.exe`) and from the Service Control Manager. The [Event Log IDs](Service-Settings#event-log) say what each one means.
 
 ![The Recent events tab of Redis-Cache, with a crash, the restart and a clean stop](https://raw.githubusercontent.com/wiki/pveiga2/redis-windows/images/redis-manager-events.png)

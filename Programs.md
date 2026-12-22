@@ -1,4 +1,16 @@
-Each release has two zips. `Redis-<version>-Windows-x64-msys2.zip` holds the Redis programs; `Redis-<version>-Windows-x64-msys2-with-Service.zip` holds the same plus `RedisService.exe` and `RedisManager.exe`.
+Each release has two zips. `Redis-<release>-Windows-x64-msys2.zip` holds the Redis programs; `Redis-<release>-Windows-x64-msys2-with-Service.zip` holds the same plus `RedisService.exe` and `RedisManager.exe`.
+
+## Versions
+
+| What | Version |
+|------|---------|
+| The Redis programs (`redis-server.exe`, `redis-cli.exe` and the others) | The official Redis version, for example 8.12.2 |
+| `RedisService.exe` and `RedisManager.exe` | Their own version, one number for both, starting at 1.0.0. Both also name the Redis they shipped with |
+| The release | `<Redis version>-r<number>`, for example `8.12.2-r2`. A higher number is a newer release of the same Redis version, for example with only `RedisService.exe` and `RedisManager.exe` updated |
+
+Up to release 8.12.2 (the first one, without a number), `RedisService.exe` and `RedisManager.exe` carried the Redis version. So 1.0.0 is newer than their "8.12.2".
+
+## Files
 
 | File | Purpose |
 |------|---------|

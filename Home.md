@@ -23,7 +23,9 @@ RedisService.exe run --foreground
 RedisManager.exe
 ```
 
-Download a release from [Releases](https://github.com/pveiga2/redis-windows/releases). Take `Redis-<version>-Windows-x64-msys2-with-Service.zip` to run Redis as a Windows service, or `Redis-<version>-Windows-x64-msys2.zip` for the Redis programs only. [Programs](Programs) lists what is in each zip.
+Download a release from [Releases](https://github.com/pveiga2/redis-windows/releases). Take `Redis-<release>-Windows-x64-msys2-with-Service.zip` to run Redis as a Windows service, or `Redis-<release>-Windows-x64-msys2.zip` for the Redis programs only. [Programs](Programs) lists what is in each zip.
+
+**Two versions:** the Redis programs have the official Redis version (8.12.2); `RedisService.exe` and `RedisManager.exe` are this project's own programs and have their own version (1.0.0 and up). See [Versions](Programs#versions).
 
 ## Pages
 

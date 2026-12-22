@@ -5,7 +5,7 @@ Local builds use exactly the toolchain of the release build: every MSYS2 package
 ```powershell
 # From the checkout; everything goes under its parent folder (-Workspace to change it)
 powershell -ExecutionPolicy Bypass -File .\scripts\build-local.ps1 -Version 8.12.2
-# -CompareRelease  compare with the published release, section by section
+# -CompareRelease  compare with the newest published release of this Redis version, section by section
 # -Guide           also make the configuration guide
 # -NoService       skip RedisService.exe and RedisManager.exe (when the .NET SDK from global.json isn't installed)
 # -Test            run the release build's tests that install nothing (SET/GET, 2,000 clients; 127.0.0.1 only)
@@ -53,5 +53,7 @@ flowchart TD
 GitHub Actions only runs when started by hand: pull requests don't build there. Test changes locally with `-Test` (and `-ServiceTests` where installing a service is allowed). The release workflow builds and tests everything again on GitHub before it publishes.
 
 GitHub has one workflow to start, **Manual Build Redis** (Actions > Manual Build Redis > Run workflow). It builds and tests the Redis version typed in and, with *Publish* ticked, releases it; [`build-redis.yml`](https://github.com/pveiga2/redis-windows/blob/main/.github/workflows/build-redis.yml) is the build recipe it runs. To move to a new Redis version: change [`.github/redis_latest_version.txt`](https://github.com/pveiga2/redis-windows/blob/main/.github/redis_latest_version.txt) and the version box's default in `manual-redis.yml` together, build and test locally, merge, then run Manual Build Redis with *Publish* and *Mark as Latest Release* ticked.
+
+The release build finds the release number itself: the first release of a Redis version is `-r1`, each further one gets the next number. To release only a new `RedisService.exe` and `RedisManager.exe`: raise their version in [`Directory.Build.props`](https://github.com/pveiga2/redis-windows/blob/main/Directory.Build.props) (one number for both), merge, and run the same workflow with the Redis version unchanged. If their source changed since the last release and the version wasn't raised, the release build stops before building anything.
 
 How to check a published release: [Verifying a Release](Verifying-a-Release).

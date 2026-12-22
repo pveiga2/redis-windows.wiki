@@ -27,11 +27,11 @@ Every exe carries the project icon, `assets/redis-windows.ico` (drawn from `asse
 
 ## Build information
 
-`RedisService.exe --version` prints the Redis version, what `redis-server.exe` next to it reports, the commit of this repository it was built from and the SHA-256 of `toolchain/toolchain.lock`. `RedisManager.exe` records the same and shows it under About.
+`RedisService.exe --version` prints its own version, the Redis version it shipped with, what `redis-server.exe` next to it reports, the commit of this repository it was built from and the SHA-256 of `toolchain/toolchain.lock`. `RedisManager.exe` records the same and shows it under About.
 
 ## Version details
 
-Right-click an exe, Properties > Details shows its description, the Redis version as file and product version, the product name "Redis &lt;version&gt; for Windows (redis-windows fork build)" and the copyright line. The Redis programs are marked English (United States); `RedisService.exe` and `RedisManager.exe`, like every .NET app, show Language Neutral. `redis-sentinel.exe`, `redis-check-aof.exe` and `redis-check-rdb.exe` are copies of `redis-server.exe` (Redis picks the mode from the file name), so they show its details. The DLLs are MSYS2's and OpenSSL's own files and keep their own details. These builds are not official Redis Ltd releases.
+Right-click an exe, Properties > Details shows its description, version, product name and copyright line. The Redis programs show the Redis version and the product name "Redis &lt;version&gt; for Windows (redis-windows fork build)"; `RedisService.exe` and `RedisManager.exe` show their own version and "Redis for Windows tools (shipped with Redis &lt;version&gt;)" (see [Versions](Programs#versions)). The Redis programs are marked English (United States); `RedisService.exe` and `RedisManager.exe`, like every .NET app, show Language Neutral. `redis-sentinel.exe`, `redis-check-aof.exe` and `redis-check-rdb.exe` are copies of `redis-server.exe` (Redis picks the mode from the file name), so they show its details. The DLLs are MSYS2's and OpenSSL's own files and keep their own details. These builds are not official Redis Ltd releases.
 
 ## Technical details
 
